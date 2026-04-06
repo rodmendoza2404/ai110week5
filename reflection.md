@@ -2,15 +2,69 @@
 
 ## 1. System Design
 
+**Core user actions**
+
+- Let the owner enter basic profile and pet information.
+- Let the owner add and update care tasks with duration and priority.
+- Generate a daily plan that chooses tasks and explains why they were selected.
+
+**UML draft**
+
+```mermaid
+classDiagram
+	class Owner {
+		+name: str
+		+preferences: list[str]
+		+pets: list[Pet]
+		+add_pet(pet)
+		+remove_pet(pet_name)
+		+add_preference(preference)
+	}
+
+	class Pet {
+		+name: str
+		+species: str
+		+age: int
+		+notes: str
+		+add_note(note)
+		+add_care_tag(tag)
+		+describe()
+	}
+
+	class Task {
+		+title: str
+		+duration_minutes: int
+		+priority: str
+		+pet_name: str
+		+completed: bool
+		+mark_complete()
+		+update_priority(priority)
+		+update_duration(duration_minutes)
+	}
+
+	class PawPalSystem {
+		+owner: Owner
+		+tasks: list[Task]
+		+set_owner(owner)
+		+add_pet(pet)
+		+add_task(task)
+		+generate_daily_plan(available_minutes)
+		+explain_plan(planned_tasks)
+	}
+
+	Owner "1" o-- "many" Pet
+	Owner "1" o-- "many" Task
+	PawPalSystem --> Owner
+	PawPalSystem --> Task
+```
+
 **a. Initial design**
 
-- Briefly describe your initial UML design.
-- What classes did you include, and what responsibilities did you assign to each?
+I designed four core classes: `Owner`, `Pet`, `Task`, and `PawPalSystem`. `Owner` stores the owner profile and preferences, `Pet` stores each pet's basic details and care notes, `Task` represents a care item with duration and priority, and `PawPalSystem` manages the collection of pets and tasks while generating the daily plan.
 
 **b. Design changes**
 
-- Did your design change during implementation?
-- If yes, describe at least one change and why you made it.
+I kept the design intentionally small for the first draft. I considered adding a separate plan class, but I folded that responsibility into `PawPalSystem` so the initial implementation stays simple and the scheduling logic has one clear place to live.
 
 ---
 
