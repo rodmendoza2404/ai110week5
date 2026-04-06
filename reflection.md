@@ -111,7 +111,7 @@ I tested task completion, adding a task to a pet, chronological sorting, daily r
 
 **b. Confidence**
 
-I am moderately confident in the scheduler because the main behaviors are covered by automated tests and the CLI demo. If I had more time, I would test empty owners, invalid time strings, multiple recurring tasks completing on the same day, and longer-duration overlap detection.
+I am confident in the scheduler because the main behaviors are covered by automated tests and the CLI demo. If I had more time, I would test empty owners, invalid time strings, multiple recurring tasks completing on the same day, and longer-duration overlap detection.
 
 ---
 
