@@ -2,6 +2,30 @@
 
 You are building **PawPal+**, a Streamlit app that helps a pet owner plan care tasks for their pet.
 
+## Features
+
+- Store an owner, multiple pets, and each pet's tasks in memory.
+- Sort tasks by time and use priority as a tie-breaker.
+- Filter tasks by completion status or pet name.
+- Detect exact-time conflicts and show warnings instead of crashing.
+- Support recurring daily and weekly tasks.
+
+## Smarter Scheduling
+
+The scheduler lives in `pawpal_system.py` and acts as the logic layer for both the terminal demo and the Streamlit app. It pulls tasks from the owner's pets, sorts them into a daily plan, and returns readable explanations for why each task was chosen.
+
+## Testing PawPal+
+
+Run the automated checks with:
+
+```bash
+python -m pytest
+```
+
+The tests cover task completion, adding tasks to pets, sorting, recurrence, and conflict detection.
+
+Confidence level: 4/5 stars.
+
 ## Scenario
 
 A busy pet owner needs help staying consistent with pet care. They want an assistant that can:
